@@ -576,7 +576,6 @@ end
 
 
 local comboPointsBefore = 0
-local targetBefore
 
 function NugComboBar.UNIT_COMBO_POINTS(self, event, unit, ...)
     if unit ~= allowedUnit then return end
@@ -620,9 +619,8 @@ function NugComboBar:Update(unit, ...)
 	    if flags.soundFullEnabled then
 			-- print(comboPoints, self.MAX_POINTS, comboPoints ~= comboPointsBefore)
 	        if  comboPoints == self.MAX_POINTS and
-	            comboPoints ~= comboPointsBefore and
-	            -- comboPointsBefore ~= 0 then
-	            UnitGUID(allowedTargetUnit) == targetBefore then
+	            comboPoints ~= comboPointsBefore
+	        then
                     local sound = NugComboBar.soundFiles[profile.soundNameFull]
                     if sound == "custom" then
                         sound = profile.soundNameFullCustom
@@ -633,7 +631,6 @@ function NugComboBar:Update(unit, ...)
                         end
                     end
 	        end
-	        targetBefore = UnitGUID(allowedTargetUnit)
 	    end
 
         if flags.isRuneTracker and isDefaultSkin then
